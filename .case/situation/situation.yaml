@@ -1,0 +1,10 @@
+documents:
+  - file: 01_intro.md
+    title: "Welcome to the orders service"
+    format: prose
+  - file: 02_ticket.md
+    title: "Ticket #4127 — orders client rejects the response"
+    format: ticket
+  - file: 03_log.md
+    title: "Server log for the last three calls to GET /orders"
+    format: log_output

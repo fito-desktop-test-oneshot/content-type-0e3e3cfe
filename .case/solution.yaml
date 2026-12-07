@@ -1,0 +1,3 @@
+branch: case/solution-v1.0.0
+visibility: post_completion
+notes: "The endpoint declares application/json for the JSON body it already writes; the seeded media-type test goes green and the payload is unchanged."

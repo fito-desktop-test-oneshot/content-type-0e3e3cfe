@@ -1,0 +1,9 @@
+deliverables:
+  - type: code_change
+    description: "The orders endpoint's response declares a media type that describes the body it carries."
+  - type: tests_passing
+    description: "The project's test suite passes."
+    target: "./gradlew test"
+  - type: written_explanation
+    description: "A short written diagnosis of why the response's declared media type and the body it carried disagreed."
+    path: "DIAGNOSIS.md"

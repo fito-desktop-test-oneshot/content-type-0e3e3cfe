@@ -1,0 +1,44 @@
+criteria:
+  - id: media-type-repair
+    title: "The orders endpoint's response describes itself truthfully"
+    knowledge_component: concept:probe-0e3e3cfe.media-type
+    bloom_level: APPLICATION
+    weight: 70
+    levels:
+      - score: 0
+        label: "Not achieved"
+        description: "The build does not succeed: the suite reports a failure and the seeded media-type test is named among the failing tests."
+      - score: 1
+        label: "Partial"
+        description: "The seeded media-type test passes, but the suite still reports a failure elsewhere, so the build does not succeed."
+      - score: 2
+        label: "Achieved"
+        description: "The build reports BUILD SUCCESSFUL with no failing tests, the seeded media-type test included: the response's declared media type now describes the body it carries."
+      - score: 3
+        label: "Exemplary"
+        description: "As achieved, and the same run lists the seeded media-type test as PASSED with no test skipped or excluded, so the award rests on the full suite."
+    evaluation_method:
+      type: automated
+      command: "./gradlew test --info"
+      passing_condition: "The command exits 0, prints BUILD SUCCESSFUL, prints no FAILED line, and lists the seeded media-type test as PASSED."
+  - id: media-type-diagnosis
+    title: "The diagnosis names the disagreement, not the symptom"
+    knowledge_component: concept:probe-0e3e3cfe.media-type
+    bloom_level: COMPREHENSION
+    weight: 30
+    levels:
+      - score: 0
+        label: "Not achieved"
+        description: "No diagnosis, or one that blames the payload, the routing or the test rather than the media type the response declared."
+      - score: 1
+        label: "Partial"
+        description: "States that the response's media type was wrong, without relating the declared label to the bytes the body actually carries."
+      - score: 2
+        label: "Achieved"
+        description: "Explains that the endpoint declared a media type that does not describe its own body, and that the failing assertion is the check on that claim."
+      - score: 3
+        label: "Exemplary"
+        description: "As achieved, and distinguishes the declared label from the actual bytes, noting that nothing in the subject verifies the two agree."
+    evaluation_method:
+      type: ai
+      prompt_hint: "Score the learner's written diagnosis at COMPREHENSION: it must explain that the endpoint declared a media type that does not describe its body, and that the failing assertion is the check on that claim. Award partial for a statement that the media type was wrong with no relation between the label and the bytes; award nothing for a diagnosis that blames the payload, the routing or the test, or for a narrative of the edit alone. Do not raise the score for a working fix that carries no explanation."

@@ -1,0 +1,17 @@
+questions:
+  - id: media-type-asserts
+    type: multiple_choice
+    prompt: "The orders endpoint sets its Content-Type header and writes a JSON array as the body. What does the header value assert?"
+    knowledge_components: [concept:probe-0e3e3cfe.media-type]
+    bloom_level: KNOWLEDGE
+    weight: 1
+    choices:
+      - id: format-of-bytes
+        text: "The format of the bytes that follow, so a recipient can pick the right parser."
+      - id: routing-path
+        text: "Which route handled the request, so a recipient knows the endpoint's path."
+      - id: body-size
+        text: "The size of the body in bytes, so a recipient can read it in one go."
+      - id: status-code
+        text: "The status code the endpoint will answer with."
+    answer: format-of-bytes

@@ -1,0 +1,3 @@
+failing_tests:
+  - "ContentTypeTest > answers with a JSON media type"
+build_status: failing
